@@ -1,0 +1,11 @@
+.env
+.env.local
+
+infra/init-scripts/*.sql
+
+.idea/
+.vscode/
+*.swp
+*.swo
+
+.DS_Store
