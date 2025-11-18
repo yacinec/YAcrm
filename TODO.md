@@ -7,7 +7,7 @@
 [x] Create Contact model
 [x] Create Company model
 [x] Create Deal model
-[] Create CRUD endpoints for Contacts
+[x] Create CRUD endpoints for Contacts
 [] Create CRUD endpoints for Companies
 [] Create CRUD endpoints for Deals
 [] Set up Swagger/OpenAPI documentation
