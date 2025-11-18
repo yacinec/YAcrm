@@ -27,11 +27,15 @@ class ContactControllerIntegrationTest {
 
     @Test
     void shouldCreateContact() throws Exception {
+        long timestamp = System.currentTimeMillis();
+        String email = "john.doe" + timestamp + "@test.com";
+        String phone = "+123456" + timestamp % 10000;
+
         ContactRequest request = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .email("john.doe@test.com")
-                .phone("+1234567890")
+                .email(email)
+                .phone(phone)
                 .jobTitle("CEO")
                 .build();
 
@@ -42,8 +46,8 @@ class ContactControllerIntegrationTest {
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.firstName").value("John"))
                 .andExpect(jsonPath("$.lastName").value("Doe"))
-                .andExpect(jsonPath("$.email").value("john.doe@test.com"))
-                .andExpect(jsonPath("$.phone").value("+1234567890"))
+                .andExpect(jsonPath("$.email").value(email))
+                .andExpect(jsonPath("$.phone").value(phone))
                 .andExpect(jsonPath("$.jobTitle").value("CEO"))
                 .andExpect(jsonPath("$.createdAt").exists())
                 .andExpect(jsonPath("$.updatedAt").exists());
@@ -78,16 +82,17 @@ class ContactControllerIntegrationTest {
 
     @Test
     void shouldGetAllContacts() throws Exception {
+        long timestamp = System.currentTimeMillis();
         ContactRequest request1 = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .email("john1@test.com")
+                .email("john1" + timestamp + "@test.com")
                 .build();
 
         ContactRequest request2 = ContactRequest.builder()
                 .firstName("Jane")
                 .lastName("Smith")
-                .email("jane@test.com")
+                .email("jane" + timestamp + "@test.com")
                 .build();
 
         mockMvc.perform(post("/api/contacts")
@@ -107,10 +112,11 @@ class ContactControllerIntegrationTest {
 
     @Test
     void shouldGetContactById() throws Exception {
+        String email = "john2" + System.currentTimeMillis() + "@test.com";
         ContactRequest request = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .email("john2@test.com")
+                .email(email)
                 .build();
 
         String response = mockMvc.perform(post("/api/contacts")
@@ -138,10 +144,11 @@ class ContactControllerIntegrationTest {
 
     @Test
     void shouldUpdateContact() throws Exception {
+        long timestamp = System.currentTimeMillis();
         ContactRequest createRequest = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .email("john3@test.com")
+                .email("john3" + timestamp + "@test.com")
                 .build();
 
         String createResponse = mockMvc.perform(post("/api/contacts")
@@ -154,10 +161,11 @@ class ContactControllerIntegrationTest {
 
         Long id = objectMapper.readTree(createResponse).get("id").asLong();
 
+        String updatedEmail = "john.updated" + timestamp + "@test.com";
         ContactRequest updateRequest = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Updated")
-                .email("john.updated@test.com")
+                .email(updatedEmail)
                 .jobTitle("CTO")
                 .build();
 
@@ -168,7 +176,7 @@ class ContactControllerIntegrationTest {
                 .andExpect(jsonPath("$.id").value(id))
                 .andExpect(jsonPath("$.firstName").value("John"))
                 .andExpect(jsonPath("$.lastName").value("Updated"))
-                .andExpect(jsonPath("$.email").value("john.updated@test.com"))
+                .andExpect(jsonPath("$.email").value(updatedEmail))
                 .andExpect(jsonPath("$.jobTitle").value("CTO"));
     }
 
@@ -177,7 +185,7 @@ class ContactControllerIntegrationTest {
         ContactRequest request = ContactRequest.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .email("john4@test.com")
+                .email("john4" + System.currentTimeMillis() + "@test.com")
                 .build();
 
         String response = mockMvc.perform(post("/api/contacts")
