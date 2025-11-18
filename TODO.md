@@ -4,9 +4,9 @@
 
 [x] Initialize Spring Boot project
 [x] Set up PostgreSQL database
-[] Create Contact model
-[] Create Company model
-[] Create Deal model
+[x] Create Contact model
+[x] Create Company model
+[x] Create Deal model
 [] Create CRUD endpoints for Contacts
 [] Create CRUD endpoints for Companies
 [] Create CRUD endpoints for Deals
