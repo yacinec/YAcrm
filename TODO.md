@@ -8,9 +8,9 @@
 [x] Create Company model
 [x] Create Deal model
 [x] Create CRUD endpoints for Contacts
-[] Create CRUD endpoints for Companies
+[x] Create CRUD endpoints for Companies
 [] Create CRUD endpoints for Deals
-[] Set up Swagger/OpenAPI documentation
+[x] Set up Swagger/OpenAPI documentation
 [] Implement JWT authentication
 [] Implement role-based access control
 [] Implement automation: "new deal" trigger
